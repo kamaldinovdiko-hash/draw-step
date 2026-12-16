@@ -11,6 +11,7 @@ jobs:
         run: |
           unzip -o draw-step-project.zip
           rm -f draw-step-project.zip
+          rm -f .github/workflows/android.yml
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
