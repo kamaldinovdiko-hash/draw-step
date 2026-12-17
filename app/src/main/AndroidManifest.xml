@@ -2,6 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".DrawStepApplication"
         android:allowBackup="true"
         android:label="DrawStep"
         android:supportsRtl="true"
@@ -14,5 +15,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".CrashActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:process=":crash" />
     </application>
 </manifest>
