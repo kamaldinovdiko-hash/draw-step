@@ -142,8 +142,10 @@ fun DrawStepApp() {
                     TutorialRepository.saveAll(context, updated)
                     tutorials = updated
                     selectedTutorial = newTutorial
-                } catch (e: Exception) {
-                    errorMessage = e.message ?: "Не удалось обработать фото"
+                } catch (e: kotlinx.coroutines.CancellationException) {
+    throw e
+} catch (e: Throwable) {
+    errorMessage = e.message ?: "Не удалось обработать фото"
                 } finally {
                     isGenerating = false
                 }
