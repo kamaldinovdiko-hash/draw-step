@@ -9,7 +9,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.core.view.WindowCompat
 import com.drawstep.app.ui.DrawStepApp
 import com.drawstep.app.ui.theme.DrawStepTheme
 import java.io.File
@@ -17,6 +17,13 @@ import java.io.File
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        window.statusBarColor = Color.rgb(23, 21, 34)
+        window.navigationBarColor = Color.rgb(23, 21, 34)
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
 
         val crashFile = File(filesDir, "last_crash.txt")
         val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
@@ -29,13 +36,11 @@ class MainActivity : ComponentActivity() {
         }
 
         if (crashFile.exists()) {
-            val savedCrash = crashFile.readText()
-            showCrashScreen(savedCrash, crashFile)
+            showCrashScreen(crashFile.readText(), crashFile)
             return
         }
 
         try {
-            enableEdgeToEdge()
             setContent {
                 DrawStepTheme {
                     DrawStepApp()
