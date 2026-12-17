@@ -58,7 +58,7 @@ object TutorialRepository {
                     )
                 )
             }
-            list.sortedByDescending { it.createdAt }
+            list.filter { it.steps.isNotEmpty() }.sortedByDescending { it.createdAt }
         } catch (_: Exception) {
             emptyList()
         }
