@@ -58,7 +58,7 @@ object AiStepPlanner {
             requestMethod = "POST"
             doOutput = true
             connectTimeout = 20000
-            readTimeout = 45000
+            readTimeout = 120000
             setRequestProperty("Content-Type", "application/json; charset=utf-8")
         }
 
